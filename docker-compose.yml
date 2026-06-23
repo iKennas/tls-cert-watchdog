@@ -1,0 +1,16 @@
+services:
+  watchdog:
+    build: .
+    volumes:
+      - ./domains.json:/app/domains.json:ro
+    environment:
+      - WEBHOOK_URL=${WEBHOOK_URL:-}
+    command:
+      - --config
+      - domains.json
+      - --warn-days
+      - "30"
+      - --interval
+      - "3600"
+      - --webhook
+      - ${WEBHOOK_URL:-}
